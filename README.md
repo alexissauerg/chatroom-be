@@ -7,7 +7,7 @@ Spring Boot 3.3.5 chatroom application with JWT authentication and WebSocket sup
 - User registration and login with JWT authentication
 - WebSocket-based real-time chat functionality
 - HTTP endpoints for sending messages and fetching chat history
-- MongoDB database for storing users and messages
+- PostgreSQL database for storing users and messages
 - Swagger UI for API documentation
 - Comprehensive test coverage
 
@@ -16,7 +16,8 @@ Spring Boot 3.3.5 chatroom application with JWT authentication and WebSocket sup
 - Spring Boot 3.3.5
 - Spring Security with JWT
 - Spring WebSocket with STOMP
-- Spring Data MongoDB
+- Spring Data JPA
+- PostgreSQL
 - Lombok
 - Gradle
 - SpringDoc OpenAPI (Swagger)
@@ -25,14 +26,18 @@ Spring Boot 3.3.5 chatroom application with JWT authentication and WebSocket sup
 ## Prerequisites
 
 - JDK 17 or higher
-- MongoDB running on localhost:27017
+- PostgreSQL running on localhost:5432
 - Gradle (or use the included Gradle wrapper)
 
 ## Running the Application
 
-1. Start MongoDB:
-```
-mongod
+1. Start PostgreSQL:
+```bash
+# On Linux/Mac
+sudo systemctl start postgresql  # or brew services start postgresql
+
+# Or use Docker
+docker run --name postgres-chatroom -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=chatroom -p 5432:5432 -d postgres:16-alpine
 ```
 
 2. Run the application:
@@ -108,15 +113,15 @@ Authorization: Bearer <token>
 
 ## Database Schema
 
-### Users Collection
-- id: String (MongoDB ObjectId)
+### Users Table
+- id: Long (auto-generated)
 - username: String (unique)
 - password: String (BCrypt hashed)
 
-### Messages Collection
-- id: String (MongoDB ObjectId)
+### Messages Table
+- id: Long (auto-generated)
 - date: Instant (timestamp)
-- user: String (username reference)
+- username: String (username reference)
 - content: String
 
 ## Security
@@ -129,7 +134,7 @@ Authorization: Bearer <token>
 ## Configuration
 
 Edit application.properties to customize:
-- MongoDB connection string
+- PostgreSQL connection string
 - JWT secret and expiration
 - Server port
 - Swagger configuration
